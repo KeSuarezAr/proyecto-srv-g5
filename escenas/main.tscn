@@ -1,10 +1,12 @@
 [gd_scene format=3 uid="uid://u4hhc5t1a0re"]
 
+[ext_resource type="Script" uid="uid://djnvfly2s5vx6" path="res://scripts/webxr_bootstrap.gd" id="1_0kxa1"]
 [ext_resource type="PackedScene" uid="uid://8u4a5k8clpoq" path="res://escenas/cubo_reusable.tscn" id="1_d7u15"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_7g57d"]
 
 [node name="Main" type="Node3D" unique_id=1424070887]
+script = ExtResource("1_0kxa1")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1739585094]
 transform = Transform3D(-0.104632124, -0.470448, 0.8762025, 0, 0.88103855, 0.4730445, -0.994511, 0.049495652, -0.09218493, 0, 6.199709, 0)
@@ -17,10 +19,10 @@ mesh = SubResource("BoxMesh_7g57d")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -6)
 
 [node name="CuboBase2" parent="." unique_id=852989020 instance=ExtResource("1_d7u15")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 0)
+transform = Transform3D(0.53155166, 0, 0.8470259, 0, 1, 0, -0.8470259, 0, 0.53155166, -2.4308865, 0, -4.9959927)
 
 [node name="CuboBase" parent="." unique_id=112997725 instance=ExtResource("1_d7u15")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 0)
+transform = Transform3D(0.742511, 0.6698339, 0, -0.6698339, 0.742511, 0, 0, 0, 1, 3.1334205, 0.8009615, -4.0059333)
 
 [node name="XROrigin3D" type="XROrigin3D" parent="." unique_id=1472641378]
 
@@ -41,15 +43,22 @@ grow_vertical = 2
 
 [node name="EnterVRButton" type="Button" parent="HUD/Control" unique_id=86083862]
 layout_mode = 0
-offset_right = 8.0
-offset_bottom = 8.0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 102.0
+offset_bottom = 53.0
+text = "Entrar en RV"
 
 [node name="FPSLabel" type="Label" parent="HUD/Control" unique_id=630861381]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
+offset_left = 20.0
+offset_top = 65.0
+offset_right = 60.0
+offset_bottom = 88.0
 
 [node name="StatusLabel" type="Label" parent="HUD/Control" unique_id=1680603341]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
+offset_left = 20.0
+offset_top = 105.0
+offset_right = 60.0
+offset_bottom = 128.0
