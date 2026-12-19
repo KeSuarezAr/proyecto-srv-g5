@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://u4hhc5t1a0re"]
+
+[ext_resource type="PackedScene" uid="uid://8u4a5k8clpoq" path="res://escenas/cubo_reusable.tscn" id="1_d7u15"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_7g57d"]
+
+[node name="Main" type="Node3D" unique_id=1424070887]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1739585094]
+transform = Transform3D(-0.104632124, -0.470448, 0.8762025, 0, 0.88103855, 0.4730445, -0.994511, 0.049495652, -0.09218493, 0, 6.199709, 0)
+
+[node name="Suelo" type="MeshInstance3D" parent="." unique_id=2137375327]
+transform = Transform3D(20, 0, 0, 0, 0.2, 0, 0, 0, 20, 0, -2, 0)
+mesh = SubResource("BoxMesh_7g57d")
+
+[node name="CuboBase3" parent="." unique_id=1802395118 instance=ExtResource("1_d7u15")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -6)
+
+[node name="CuboBase2" parent="." unique_id=852989020 instance=ExtResource("1_d7u15")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 0)
+
+[node name="CuboBase" parent="." unique_id=112997725 instance=ExtResource("1_d7u15")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 0)
+
+[node name="XROrigin3D" type="XROrigin3D" parent="." unique_id=1472641378]
+
+[node name="XRCamera3D" type="XRCamera3D" parent="XROrigin3D" unique_id=1237879762]
+
+[node name="FPSLabel3D" type="Label3D" parent="XROrigin3D/XRCamera3D" unique_id=187350865]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.5)
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=942698574]
+
+[node name="Control" type="Control" parent="HUD" unique_id=1388610508]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="EnterVRButton" type="Button" parent="HUD/Control" unique_id=86083862]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+
+[node name="FPSLabel" type="Label" parent="HUD/Control" unique_id=630861381]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="StatusLabel" type="Label" parent="HUD/Control" unique_id=1680603341]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
